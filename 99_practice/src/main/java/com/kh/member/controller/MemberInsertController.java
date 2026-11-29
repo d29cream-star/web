@@ -1,0 +1,46 @@
+package com.kh.member.controller;
+
+import java.io.IOException;
+
+import javax.servlet.ServletException;
+import javax.servlet.annotation.WebServlet;
+import javax.servlet.http.HttpServlet;
+import javax.servlet.http.HttpServletRequest;
+import javax.servlet.http.HttpServletResponse;
+
+import com.kh.member.model.dto.MemberDto;
+import com.kh.member.model.service.MemberService;
+
+@WebServlet("/join.do")
+public class MemberInsertController extends HttpServlet {
+	private static final long serialVersionUID = 1L;
+       
+    public MemberInsertController() {
+        super();
+    }
+
+	protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
+		request.setCharacterEncoding("UTF-8");
+		
+		String memberId = request.getParameter("memberId");
+		String memberName = request.getParameter("memberName");
+		String email = request.getParameter("email");
+		String memberPwd = request.getParameter("memberPwd");
+		
+		MemberDto md = new MemberDto(memberId, memberName, email, memberPwd);
+
+		int result = new MemberService().insertMember(md);
+		
+		if(result > 0) {
+			response.sendRedirect(request.getContextPath());
+		}else {
+			request.getRequestDispatcher("/WEB-INF/views/member/enroll-form.jsp");
+		}
+	
+	}
+
+	protected void doPost(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
+		doGet(request, response);
+	}
+
+}
