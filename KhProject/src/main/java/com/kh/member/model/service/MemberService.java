@@ -53,14 +53,5 @@ public class MemberService {
 		 return result;
 		
 	}
-	public int changePwd(MemberDto member) {
-		SqlSession session = Template.getSqlSession();
-		int result = md.changePwd(session, member);
-		if(result > 0) {
-			session.commit();
-		}
-		session.close();
-		return result;
-	}
 
 }

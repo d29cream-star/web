@@ -21,7 +21,4 @@ public class MemberDao {
 	public int deleteMember(SqlSession session, MemberDto member) {
 		return session.update("memberMapper.deleteMember", member);
 	}
-	public int changePwd(SqlSession session, MemberDto member) {
-		return session.update("memberMapper.changePwd", member);
-	}
 }

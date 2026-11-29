@@ -74,19 +74,5 @@
  			   STATUS = 'N'
  	
  	</delete>
- 	<update id="changePwd"
- 			parameterType="com.kh.member.model.dto.MemberDto">
- 		UPDATE
- 				TB_MEMBER
- 		   SET
- 		   		MEMBER_PWD = #{memberPwd}
- 		WHERE
- 				MEMBER_ID = #{memberId}
- 		  AND
- 		  		STATUS = 'N'
- 		   		
- 
  	
- 	
- 	</update>
 </mapper>

@@ -162,7 +162,7 @@
 	
 	
 	      <div class="modal-body">
-	        <form action="change-pwd.do" method="post">
+	        <form action="" method="post">
 	        
 			  <div class="form-group">
 			    <label for="userPwd">현재 비밀번호 :</label>
@@ -179,7 +179,7 @@
 			    <input type="password" class="form-control" placeholder="다시 한 번 입력해주세요." id="checkPwd" required>
 			  </div>
 			  
-			  <button type="submit" class="btn btn-secondary")>비밀번호 변경</button>
+			  <button type="submit" class="btn btn-secondary">비밀번호 변경</button>
 
 			</form>
 	      </div>
