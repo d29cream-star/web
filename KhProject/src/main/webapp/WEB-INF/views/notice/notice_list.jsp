@@ -27,17 +27,15 @@ tr:hover{
          <div class="col-lg-10">
             <div class="panel-body">
             <h2 class="page-header"><span style="color: #52b1ff;">KH</span> 공지사항
-            
-               <a alert=alarm() href="http://127.0.0.1:8000/Kh/notice-form.do" class="btn float-right" style="background-color: #52b1ff; margin-top: 0; height: 40px; color: white; border: 0px solid #f78f24; opacity: 0.8">글쓰기</a>
-           <script>
-           	function alarm(){
-           		
-           	}
+            <c:choose>
+             <c:when>
+               <a href="http://127.0.0.1:8000/Kh/notice-form.do" class="btn float-right" style="background-color: #52b1ff; margin-top: 0; height: 40px; color: white; border: 0px solid #f78f24; opacity: 0.8">글쓰기</a>
+             </c:when>
+             <c:otherwise>
+             
+             </c:otherwise>
            
-           
-           </script>
-           
-           
+            </c:choose>
             </h2>
                <table class="table table-bordered table-hover">
                   <thead>
