@@ -44,9 +44,9 @@
 
 				<c:choose>
 					<c:when test="${ at ne null }">
-						<img width="100%" height = "300px" src="${at.filtPath }/${at.changeName}" alt="첨부파일" />
+						<img width="100%" height = "300px" src="${at.filePath }/${at.changeName}" alt="첨부파일" />
 						<a download = "${ at.originName }"
-						   href="$at.filePath}/${at.changeName }">
+						   href="${ at.filePath}/${at.changeName }">
 						   ${at.originName}
 						   </a>
 					
@@ -61,7 +61,7 @@
 		       
 		       
 		         
-		          <a class="btn" href=""
+		          <a class="btn" href="http://127.0.0.1:8000/Kh/notice-list.do?page=1"
 		             style="background-color: #52b1ff; height: 40px; color: white; border: 0px solid #388E3C; opacity: 0.8"
 		          >목록</a>&nbsp;&nbsp;
 		          
@@ -69,13 +69,13 @@
 		          
 			          <a 
 			            class="btn" 
-			            href=""
+			            href="http://127.0.0.1:8000/Kh/update-notice.do"
 			      		style="background-color: orange; height: 40px; color: white; border: 0px solid #388E3C; opacity: 0.8"
 			      		>수정</a>&nbsp;&nbsp;
 			          
 			          <a 
 			            class="btn" 
-			            href="" 
+			            href="http://127.0.0.1:8000/Kh/delete-notice.do" 
 			      		style="background-color: red; height: 40px; color: white; border: 0px solid #388E3C; opacity: 0.8"
 			      		>삭제</a>&nbsp;&nbsp;
 		      </div>

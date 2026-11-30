@@ -103,14 +103,14 @@
             <a class="nav-link js-scroll-trigger" href=<% request.getContextPath(); %>>HOME</a>
           </li>
           <li class="nav-item">
-            <a class="nav-link js-scroll-trigger" href="#">공지사항</a>
+  
+            <a class="nav-link js-scroll-trigger" href="http://127.0.0.1:8000/Kh/notice-list.do?page=1">공지사항</a>
+
+          
           </li>
           <li class="nav-item">
-<<<<<<< HEAD
-            <a class="nav-link js-scroll-trigger" href="http://127.0.0.1:8000/Kh/boardlist.do">게시판</a>
-=======
+
             <a class="nav-link js-scroll-trigger" href="http://127.0.0.1:8000/Kh/boardlist.do?page=1">게시판</a>
->>>>>>> branch 'main' of https://github.com/d29cream-star/web
           </li>
           <li class="nav-item">
             <a class="nav-link js-scroll-trigger" href="">사진게시판</a>
