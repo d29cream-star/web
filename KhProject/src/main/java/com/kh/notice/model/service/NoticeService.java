@@ -59,4 +59,18 @@ public class NoticeService {
 		session.close();
 		return nr;
 	}
+	public int noticeUpdate(NoticeDto notice) {
+		SqlSession session = Template.getSqlSession();
+		int result = na.noticeUpdate(session, notice);
+		
+		if(result > 0 ) {
+			session.commit();
+	
+		}else {
+			session.rollback();
+		}
+		session.close();
+		return result;
+		
+	}
 }

@@ -10,6 +10,7 @@ import javax.servlet.http.HttpServlet;
 import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
 
+import com.kh.member.model.dto.MemberDto;
 import com.kh.notice.model.dto.NoticeDto;
 import com.kh.notice.model.service.NoticeService;
 
@@ -33,7 +34,7 @@ public class NoticeListController extends HttpServlet {
 		listCount = new NoticeService().selectNoticeCount();
 	
 		currentPage = 1;
-		if(request.getParameter("page")!=null && request.getParameter("page").isBlank()) {
+		if(request.getParameter("page")!=null && !request.getParameter("page").isBlank()) {
 			currentPage = Integer.parseInt(request.getParameter("page"));
 			}
 		
@@ -67,11 +68,7 @@ public class NoticeListController extends HttpServlet {
 		}else {
 			request.setAttribute("msg", "등록된 공지사항이 없습니다.");
 			request.getRequestDispatcher("/WEB-INF/views/common/result.jsp");
-		
-	
 		}
-			
-		
 	}
 
 	protected void doPost(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {

@@ -33,4 +33,7 @@ public class NoticeDao {
 	public AttachmentDto selectAttachment(SqlSession session, int noticeNo) {
 		return session.selectOne("noticeMapper.selectAttachment", noticeNo);
 	}
+	public int noticeUpdate(SqlSession session, NoticeDto notice) {
+		return session.update("noticeMapper.noticeUpdate", notice);
+	}
 }

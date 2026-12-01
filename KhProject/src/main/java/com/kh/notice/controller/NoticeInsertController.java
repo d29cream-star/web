@@ -8,6 +8,7 @@ import javax.servlet.annotation.WebServlet;
 import javax.servlet.http.HttpServlet;
 import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
+import javax.servlet.http.HttpSession;
 
 import org.apache.commons.fileupload.servlet.ServletFileUpload;
 
@@ -27,8 +28,16 @@ public class NoticeInsertController extends HttpServlet {
     }
 
 	protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
+		
 		request.setCharacterEncoding("UTF-8");
-			
+		
+		HttpSession session = request.getSession();
+		if(session.getAttribute("loginMember") == null) {
+			request.setAttribute("msg", "로그아웃되었습니다.");
+			request.getRequestDispatcher("/WEB-INF/views/common/result.jsp").forward(request, response);
+			return;
+		}
+		
 		if(ServletFileUpload.isMultipartContent(request)) {
 			//System.out.println("잘왔니");
 			int maxSize = 10 * 1024 * 1024;
@@ -39,18 +48,24 @@ public class NoticeInsertController extends HttpServlet {
 			String noticeTitle = multiRequest.getParameter("noticeTitle");
 			String noticeContent = multiRequest.getParameter("noticeContent");
 			String memberId = ((MemberDto)request.getSession().getAttribute("loginMember")).getMemberId();
-		
+
 			if(noticeTitle == null || noticeTitle.isBlank()|| noticeContent == null || noticeContent.isBlank()) {
 				request.setAttribute("msg", "제목과 본문을 입력하세요.");
 				request.getRequestDispatcher("/WEB-INF/views/common/result.jsp").forward(request, response); return;
 			}
-			
-			
+			if(noticeTitle.contains("<")||noticeTitle.contains(">")||
+				noticeContent.contains("<")||noticeContent.contains(">")) {
+				noticeTitle.replace("<","lt");
+				noticeTitle.replace(">","mt");
+				noticeContent.replace("<","lt");
+				noticeContent.replace(">","mt");				
+			}
 			NoticeDto notice = new NoticeDto();
 			
 			notice.setNoticeTitle(noticeTitle);
 			notice.setNoticeContent(noticeContent);
 			notice.setMemberId(memberId);
+			
 			
 			AttachmentDto at = null;
 			

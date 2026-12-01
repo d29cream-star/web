@@ -134,6 +134,19 @@
  	 		REF_NNO = #{noticeNo}
  
  </select>
- 
+ <update id="noticeUpdate"
+ 		 parameterType="com.kh.notice.model.dto.NoticeDto">
+ 		 
+ 	UPDATE
+ 			TB_NOTICE
+ 	   SET
+ 	   		NOTICE_TITLE = #{noticeTitle}
+ 	   	  , NOTICE_CONTENT = #{noticeContent}
+ 	 WHERE
+			MEMBER_ID = #{memberId}
+	   AND	
+	   		STATUS = 'N'		
+
+ </update>
 
 </mapper>
