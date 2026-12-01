@@ -148,5 +148,17 @@
 	   		STATUS = 'N'		
 
  </update>
+ <update id="noticeDelete"
+ 		 parameterType="_int">
+ 	UPDATE
+ 			TB_NOTICE
+ 	   SET
+ 	   		STATUS = 'Y'
+ 	 WHERE
+ 	 		NOTICE_NO = #{noticeNo}
+ 	   AND	
+ 	   		STATUS = 'N' 
+ 
+ </update>
 
 </mapper>

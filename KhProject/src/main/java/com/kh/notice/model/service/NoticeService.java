@@ -73,4 +73,14 @@ public class NoticeService {
 		return result;
 		
 	}
+	public int noticeDelete(int noticeNo) {
+		SqlSession session = Template.getSqlSession();
+		int result = na.noticeDelete(session, noticeNo);
+		if(result > 0) {
+			session.commit();
+		}else {
+			session.rollback();
+		}session.close();
+		return result;
+	}
 }

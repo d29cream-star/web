@@ -67,32 +67,30 @@
 							<a class="btn" href="http://127.0.0.1:8000/Kh/notice-list.do"
 								style="background-color: #52b1ff; height: 40px; color: white; border: 0px solid #388E3C; opacity: 0.8">목록</a>&nbsp;&nbsp;
 
-
-							<c:if test="${loginMember.memberId eq 'admin'}">
-								<a class="btn" href="javascript:void(0);"
-									style="background-color: orange; height: 40px; color: white; border: 0px solid #388E3C; opacity: 0.8"
-									onclick="enableEdit()">수정</a>&nbsp;&nbsp;
-			      
-			  				    </c:if>
 							<c:if test="${loginMember.memberId eq 'admin'}">
 								<button class="btn" type="submit"
 									style="background-color: #52b1ff; height: 40px; color: white; border: 0px solid #388E3C; opacity: 0.8">저장</button>&nbsp;&nbsp;
 		          
 			   				   </c:if>
 
+								<c:if test="${loginMember.memberId eq 'admin'}">
+									<a class="btn" href="javascript:void(0);"
+										style="background-color: orange; height: 40px; color: white; border: 0px solid #388E3C; opacity: 0.8"
+										onclick="enableEdit()">수정</a>&nbsp;&nbsp;
+			  				    </c:if>
+			      
+
 							<script>
-			          	function enableEdit(){
-			          		const elements = document.querySelectorAll('#noticeTitle, #noticeContent');
-			          		elements.forEach(e => e.removeAttribute('readonly'));
+						          	function enableEdit(){
+						          		const elements = document.querySelectorAll('#noticeTitle, #noticeContent');
+						          		elements.forEach(e => e.removeAttribute('readonly'));
 		          		    	}
-			          	
-	
-			     </script>
+						     </script>
 
 							<c:if test="${loginMember.memberId eq 'admin'}">
 								<a class="btn" href="http://127.0.0.1:8000/Kh/notice-delete.do"
 									style="background-color: red; height: 40px; color: white; border: 0px solid #388E3C; opacity: 0.8">삭제</a>&nbsp;&nbsp;
-		         </c:if>
+		        			 </c:if>
 					</form>
 						</div>
 					</div>

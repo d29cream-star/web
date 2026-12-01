@@ -36,4 +36,7 @@ public class NoticeDao {
 	public int noticeUpdate(SqlSession session, NoticeDto notice) {
 		return session.update("noticeMapper.noticeUpdate", notice);
 	}
+	public int noticeDelete(SqlSession session, int noticeNo) {
+		return session.update("noticeMapper.noticeDelete", noticeNo);
+	}
 }
