@@ -8,6 +8,7 @@ import org.apache.ibatis.session.SqlSession;
 import com.kh.board.model.dao.BoardDao;
 import com.kh.board.model.dto.AttachmentDto;
 import com.kh.board.model.dto.BoardDto;
+import com.kh.board.model.dto.FruitsBoardDto;
 import com.kh.board.model.vo.BoardResponse;
 import com.kh.common.Template;
 
@@ -69,6 +70,38 @@ public class BoardService {
 		
 	
 	}
-	
-	
+	public int insertFruitsBoard(FruitsBoardDto fbd) {
+		SqlSession session = Template.getSqlSession();
+		int result = 0;
+		try {
+			result = bd.insertImgBoard(session, fbd);
+		if(result > 0) {
+			List<AttachmentDto> files = fbd.getFiles();
+			for(AttachmentDto file : files) {
+				file.setRefBno(fbd.getBoardId());
+				bd.insertAttachment(session, file);
+			if(result == 0) {
+				throw new RuntimeException();
+					}
+				}
+			}
+		}catch(Exception e) {
+			e.printStackTrace();
+			session.rollback();
+			result = 0;
+		}finally {
+			if(result > 0) {
+				session.commit();
+			}
+			session.close();
+		}
+		return result;
+	}
+	public List<BoardDto> selectFruitsList(){
+		SqlSession session = Template.getSqlSession();
+		List<BoardDto> boards = bd.selectFruitsList(session);
+		session.close();
+		return boards;
+	}
+
 }

@@ -6,7 +6,7 @@
     <a class="brand" href="메인.html"><span class="monogram" aria-hidden="true">✦</span><span>책자락<small>BOOK STARS</small></span></a>
     <nav aria-label="주 메뉴">
       <a href="공지사항.html">공지사항</a>
-      <a href="독서게시판.html">독서 게시판</a>
+      <a href="http://127.0.0.1:8000/practice/boardlist.do">독서 게시판</a>
       <a href="사진게시판.html">사진 게시판</a>
     </nav>
     <div class="account-links">

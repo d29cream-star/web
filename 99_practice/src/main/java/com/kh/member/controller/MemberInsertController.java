@@ -34,7 +34,8 @@ public class MemberInsertController extends HttpServlet {
 		if(result > 0) {
 			response.sendRedirect(request.getContextPath());
 		}else {
-			request.getRequestDispatcher("/WEB-INF/views/member/enroll-form.jsp");
+			request.setAttribute("msg", "회원가입에 실패했습니다.");
+			request.getRequestDispatcher("/WEB-INF/views/common/result.jsp").forward(request, response);
 		}
 	
 	}

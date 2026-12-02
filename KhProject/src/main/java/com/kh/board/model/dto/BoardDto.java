@@ -11,12 +11,14 @@ public class BoardDto {
 	private int count;
 	private Date createDate;
 	private String status;
+	private String themeColor;
+	private String src;
 	
 	public BoardDto() {
 		super();
 	}
 	public BoardDto(long boardId, String memberId, String boardTitle, String boardContent, int count, Date createDate,
-			String status) {
+			String status, String themeColor, String src) {
 		super();
 		this.boardId = boardId;
 		this.memberId = memberId;
@@ -25,6 +27,8 @@ public class BoardDto {
 		this.count = count;
 		this.createDate = createDate;
 		this.status = status;
+		this.themeColor = themeColor;
+		this.src = src;
 	}
 	public long getBoardId() {
 		return boardId;
@@ -68,11 +72,23 @@ public class BoardDto {
 	public void setStatus(String status) {
 		this.status = status;
 	}
+	public String getThemeColor() {
+		return themeColor;
+	}
+	public void setThemeColor(String themeColor) {
+		this.themeColor = themeColor;
+	}
+	public String getSrc() {
+		return src;
+	}
+	public void setSrc(String src) {
+		this.src = src;
+	}
 	@Override
 	public String toString() {
-		return "BoardDto [boardId=" + boardId + ", memberId=" + memberId + ", boardTitle=" + boardTitle
-				+ ", boardContent=" + boardContent + ", count=" + count + ", createDate=" + createDate + ", status="
-				+ status + "]";
+		return "BoardDto [boardContent=" + boardContent + ", boardId=" + boardId + ", boardTitle=" + boardTitle
+				+ ", count=" + count + ", createDate=" + createDate + ", memberId=" + memberId + ", src=" + src
+				+ ", status=" + status + ", themeColor=" + themeColor + "]";
 	}
-	
+
 }
