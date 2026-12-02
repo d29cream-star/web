@@ -8,22 +8,22 @@ import com.kh.member.model.dto.MemberDto;
 
 public class MemberService {
 
-	private MemberDao ba = new MemberDao();
+	private MemberDao md = new MemberDao();
 	
-	public int insertMember(MemberDto md) {
+	public int insertMember(MemberDto member) {
 		SqlSession session = Template.getSqlSession();
-		int result = ba.insertMember(session, md);
-		if(result > 0) {
-			session.commit();
-		}
-		
+		int result = md.insertMember(session, member);
 		session.close();
 		return result;
+		
 	}
-	public MemberDto login(MemberDto member) {
+	public MemberDto selectMember(MemberDto member) {
 		SqlSession session = Template.getSqlSession();
-		MemberDto loginMember = ba.login(session, member);
+		MemberDto loginMember = md.selectMember(session, member);
+		
 		session.close();
 		return loginMember;
+		
 	}
+	
 }

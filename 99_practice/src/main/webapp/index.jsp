@@ -4,13 +4,11 @@
 <html>
 <head>
 <meta charset="UTF-8">
-<title>책자락</title>
+<title>홈페이지</title>
 </head>
 <body>
 
-	<jsp:include page="WEB-INF/views/include/header.jsp"/>
-	<jsp:include page="WEB-INF/views/include/main.jsp" />
-	<jsp:include page="WEB-INF/views/include/footer.jsp" />
-
+	<jsp:include page="WEB-INF/views/include/main.jsp"/>
+	
 </body>
 </html>

@@ -24,6 +24,6 @@
     </environment>
   </environments>
   <mappers>
-    <mapper resource="/mappers/book-mapper.xml"/>
+    <mapper resource="/mappers/practice-mapper.xml"/>
   </mappers>
 </configuration>
