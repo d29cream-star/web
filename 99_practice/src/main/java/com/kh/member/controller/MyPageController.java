@@ -30,7 +30,7 @@ public class MyPageController extends HttpServlet {
 			request.getRequestDispatcher("/WEB-INF/views/member/mypage.jsp").forward(request, response);
 			
 		}else {
-			request.setAttribute("msg", "회원정보 조회에 실패했습니다."	);
+			session.setAttribute("msg", "회원정보 조회에 실패했습니다."	);
 			response.sendRedirect(request.getContextPath() + "/fail.do");
 		}
 		

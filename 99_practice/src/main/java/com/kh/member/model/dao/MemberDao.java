@@ -13,10 +13,10 @@ public class MemberDao {
 		return session.selectOne("practiceMapper.selectMember", member);
 			
 	}
-	public MemberDto mypage(SqlSession session, MemberDto member) {
-		return session.selectOne("practiceMapper.mypage", member);
+	public MemberDto mypage(SqlSession session, MemberDto userInfo) {
+		return session.selectOne("practiceMapper.mypage", userInfo);
 	}
 	public int updateMemberInfo(SqlSession session, MemberDto member) {
-		return session.update("practiceMapper.mypage", member);
+		return session.update("practiceMapper.updateMemberInfo", member);
 	}
 }

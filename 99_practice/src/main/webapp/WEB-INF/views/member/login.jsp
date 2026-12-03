@@ -29,7 +29,7 @@
                         autocomplete="username" placeholder="아이디 입력" required></div>
                 <div class="field"><label for="memberPw">비밀번호</label><input id="memberPw" name="memberPw"
                         type="password" autocomplete="current-password" placeholder="비밀번호 입력" required></div>
-                <div class="actions"><a class="button secondary" href="memberJoin.html">회원가입</a><button class="button"
+                <div class="actions"><a class="button secondary" href="http://127.0.0.1:8000/practice/join-form.do">회원가입</a><button class="button"
                         type="submit">로그인</button></div>
             </form>
         </section>

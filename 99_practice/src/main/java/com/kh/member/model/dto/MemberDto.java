@@ -17,6 +17,17 @@ public class MemberDto {
 	}
 	
 	
+	public MemberDto(String memberId, String memberName, String memberNickname, String memberEmail,
+			String memberPhone) {
+		super();
+		this.memberId = memberId;
+		this.memberName = memberName;
+		this.memberNickname = memberNickname;
+		this.memberEmail = memberEmail;
+		this.memberPhone = memberPhone;
+	}
+
+
 	public MemberDto(String memberId, String memberPw, String memberName, String memberNickname, String memberEmail,
 			String memberPhone) {
 		super();

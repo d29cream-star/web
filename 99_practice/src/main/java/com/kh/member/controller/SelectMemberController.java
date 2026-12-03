@@ -32,12 +32,12 @@ public class SelectMemberController extends HttpServlet {
 		member.setMemberPw(memberPw);
 		
 		MemberDto loginMember = new MemberService().selectMember(member); 
-		session.setAttribute("loginMember", loginMember);
-		
 		if(loginMember != null){
+		
+			session.setAttribute("loginMember", loginMember);
 			response.sendRedirect(request.getContextPath());
 		}else {
-			request.setAttribute("msg", "로그인에 실패하셨습니다.");
+			session.setAttribute("msg", "로그인에 실패하셨습니다.");
 			response.sendRedirect(request.getContextPath() + "/fail.do");
 		}
 		

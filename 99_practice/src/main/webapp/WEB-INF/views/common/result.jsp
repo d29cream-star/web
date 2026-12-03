@@ -55,7 +55,7 @@
     <div class="icon" aria-hidden="true">!</div>
     <!-- 다른 실패 결과에 사용하려면 아래 제목과 안내 문구를 변경하세요. -->
     <h1 id="result-title"></h1>
-    <p>${msg}</p>
+    <p>${ msg }</p>
   </main>
 </body>
 </html>

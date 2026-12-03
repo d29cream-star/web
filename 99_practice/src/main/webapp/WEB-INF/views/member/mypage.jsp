@@ -34,7 +34,6 @@
   <header>
     <p class="eyebrow">마이페이지</p>
     <h1>회원정보 수정</h1>
-    <p class="help" id="preview-note">예시 화면이에요. 저장을 눌러도 서버에 전송되지 않아요.</p>
   </header>
   <div class="grid">
     <section class="card" aria-labelledby="profile-title">
@@ -73,7 +72,7 @@
            currentPw: 현재 비밀번호, memberPw: 새 비밀번호, memberPwConfirm: 새 비밀번호 확인.
            서버에서 로그인 세션, 현재 비밀번호, 새 비밀번호 확인 및 정책을 검증하고 해시만 저장.
            두 POST 모두 앱의 CSRF 방어를 적용. -->
-      <form action="http://127.0.0.1:8000/practice/updatePw.do" method="post" data-preview id="password-form">
+      <form action="http://127.0.0.1:8000/practice/updateMemberInfo.do" method="post" data-preview id="password-form">
         <label for="currentPw">현재 비밀번호</label>
         <input id="currentPw" name="currentPw" type="password" autocomplete="current-password" required>
 
@@ -89,7 +88,7 @@
     </section>
   </div>
 </main>
-<script>
+<!-- <script>
   const newPassword = document.querySelector('#memberPw');
   const confirmPassword = document.querySelector('#memberPwConfirm');
 
@@ -112,7 +111,7 @@
   if (!document.querySelector('form[data-preview]')) {
     document.querySelector('#preview-note').hidden = true;
   }
-</script>
+</script> -->
 </body>
 </html>
     
