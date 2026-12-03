@@ -9,6 +9,7 @@ import com.kh.board.model.dao.BoardDao;
 import com.kh.board.model.dto.AttachmentDto;
 import com.kh.board.model.dto.BoardDto;
 import com.kh.board.model.dto.FruitsBoardDto;
+import com.kh.board.model.dto.ReplyDto;
 import com.kh.board.model.vo.BoardResponse;
 import com.kh.common.Template;
 
@@ -103,5 +104,28 @@ public class BoardService {
 		session.close();
 		return boards;
 	}
+	public FruitsBoardDto selectFruits(Long boardId) {
+		SqlSession session = Template.getSqlSession();
+		FruitsBoardDto fbd = bd.selectFruits(session, boardId);
+		session.close();
+		return fbd;
+	}
 
+	public int insertReply(ReplyDto reply) {
+		SqlSession session = Template.getSqlSession();
+		int result = bd.insertReply(session, reply);
+		if(result > 0) {
+			session.commit();
+	}
+		session.close();
+		return result;
+	}
+
+	public List<ReplyDto> selectReply(Long boardId) {
+		SqlSession session = Template.getSqlSession();
+		List<ReplyDto> reply = bd.selectReply(session, boardId);
+		session.close();
+		return reply;
+	}
+	
 }

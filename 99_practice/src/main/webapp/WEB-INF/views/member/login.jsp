@@ -24,7 +24,7 @@
         <h1>로그인</h1>
         <section class="panel confirm">
             <p class="intro">다시 만나 반가워요. 오늘도 즐겁게 시작해요.</p><!-- TODO: 로그인 action과 회원 인증 처리를 연결하세요. -->
-            <form action="selectMember.do" method="post">
+            <form action="http://127.0.0.1:8000/practice/selectMember.do" method="post">
                 <div class="field"><label for="memberId">아이디</label><input id="memberId" name="memberId"
                         autocomplete="username" placeholder="아이디 입력" required></div>
                 <div class="field"><label for="memberPw">비밀번호</label><input id="memberPw" name="memberPw"

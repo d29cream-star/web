@@ -25,5 +25,18 @@ public class MemberService {
 		return loginMember;
 		
 	}
+	public MemberDto mypage(MemberDto userInfo) {
+		SqlSession session = Template.getSqlSession();
+		MemberDto member = md.mypage(session, userInfo);
+		session.close();
+		return member;
+	
+	}
+	public int updateMemberInfo(MemberDto member) {
+		SqlSession session = Template.getSqlSession();
+		int result = md.updateMemberInfo(session, member);
+		session.close();
+		return result;
+	}
 	
 }

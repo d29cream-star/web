@@ -8,6 +8,7 @@ import org.apache.ibatis.session.SqlSession;
 import com.kh.board.model.dto.AttachmentDto;
 import com.kh.board.model.dto.BoardDto;
 import com.kh.board.model.dto.FruitsBoardDto;
+import com.kh.board.model.dto.ReplyDto;
 
 public class BoardDao {
 
@@ -37,6 +38,15 @@ public class BoardDao {
 	}
 	public List<BoardDto> selectFruitsList(SqlSession session) {
 		return session.selectList("boardMapper.selectFruitsList");
+	}
+	public FruitsBoardDto selectFruits(SqlSession session, Long boardId) {
+		return session.selectOne("boardMapper.selectFruits", boardId);
+	}
+	public int insertReply(SqlSession session, ReplyDto reply) {
+		return session.insert("boardMapper.insertReply",reply);
+	}
+	public List<ReplyDto> selectReply(SqlSession session, Long boardId) {
+		return session.selectList("boardMapper.selectReply", boardId);
 	}
 
 }

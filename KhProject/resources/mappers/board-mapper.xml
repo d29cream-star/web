@@ -193,12 +193,84 @@
  		 ORDER
  		 	BY
  		 		TB_BOARD.CREATE_DATE DESC
+ 
+ 	</select>
+ 	<resultMap id="fruitsResult" type="com.kh.board.model.dto.FruitsBoardDto">
+		<id column="BOARD_ID" property="boardId" />
+		<result column="BOARD_TITLE" property="fruitsName" /> 	
+		<result column="BOARD_CONTENT" property="description" /> 	
+		<result column="THEME_COLOR" property="themeColor" /> 	
+		
+		<collection property="files" ofType="com.kh.board.model.dto.AttachmentDto">
+			<id column="FILE_NO" property="fileNo"/>
+			<result column="CHANGE_NAME" property="changeName"/>	
+			<result column="FILE_PATH" property="filePath"/>	
+		</collection>
+ 	</resultMap>
  	
+ 	<select id="selectFruits"
+ 			resultMap="fruitsResult">
+ 			
+ 		SELECT
+ 				BOARD_ID
+ 			 ,	BOARD_TITLE
+ 			 ,	BOARD_CONTENT
+ 			 ,	THEME_COLOR
+ 			 ,  FILE_NO
+ 			 ,	FILE_PATH
+ 			 ,	CHANGE_NAME
+ 		  FROM
+ 		  		TB_BOARD
+ 		  JOIN	
+ 		  		TB_ATTACHMENT ON (REF_BNO = BOARD_ID)
+ 		 WHERE
+ 		 		BOARD_ID = #{boardId}
+ 		   AND
+ 		   		TB_BOARD.STATUS = 'N'
+ 		 ORDER
+ 		 	BY
+ 		 		FILE_NO ASC
+ 		  
  	
+ 	</select>
+ 	<insert id="insertReply">
  	
+ 		INSERT
+ 		  INTO 
+ 		  	   TB_REPLY
+ 		  	   (
+ 		  	   REPLY_CONTENT
+ 		  	 , REF_BNO
+ 		  	 , REPLY_WRITHER
+ 		  	    )
+ 		VALUES
+ 				(
+ 				#{replyContent}
+ 			 ,	#{boardId}
+ 			 ,  #{replyWrither}
+ 		
+ 				)
  	
- 	
- 	
+ 	</insert>
+ 	<select id="selectReply"
+ 			resultType="com.kh.board.model.dto.ReplyDto">
+ 		SELECT
+ 				REPLY_NO
+ 			 ,	REPLY_CONTENT
+ 			 ,  MEMBER_NAME replyWrither
+ 			 ,  CREATE_DATE
+ 	      FROM
+ 	      		TB_REPLY
+ 	      JOIN
+ 	      		TB_MEMBER ON(REPLY_WRITHER = MEMBER_ID)
+ 	     WHERE
+ 	     		TB_REPLY.STATUS = 'N'
+ 	       AND
+ 	       		REF_BNO = #{boardId}
+ 	     ORDER
+ 	     	BY
+ 	     		REPLY_NO DESC
+ 	       
  	</select>
 
 </mapper>

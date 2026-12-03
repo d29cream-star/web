@@ -74,7 +74,7 @@
 			</c:when>
 			<c:otherwise >
 			<c:forEach var="board" items="${boards }">
-			<div id="${board.boardId }" class="thumbnail" align="center" onclick="">
+			<div id="${board.boardId }" class="thumbnail" align="center" onclick="detail(this.id);">
 				<img src="${board.src }" alt="대표이미지" style="border-color: ${ board.themeColor}">
 				<p>
 					<label>No. ${ board.boardId } </label> / <span>${ board.boardTitle }</span> <br>
@@ -85,10 +85,17 @@
 			</c:forEach>
 			</c:otherwise>
 			</c:choose>
+			<script>
+			
+				function detail(boardId){
+					
+					//location.href = `http://127.0.0.1:8000/Kh/boards/\${boardId}`;
+					location.href = `http://127.0.0.1:8000/Kh/fruits-detail.do?boardId=\${boardId}`;
+				}
+			
+			
+			</script>
 		</div>
-
-
-
 	</div>
 
 	<jsp:include page="../include/footer.jsp" />

@@ -1,22 +1,30 @@
-package com.kh.member.controller;
+package com.kh.board.controller;
 
 import java.io.IOException;
+import java.util.List;
+
 import javax.servlet.ServletException;
 import javax.servlet.annotation.WebServlet;
 import javax.servlet.http.HttpServlet;
 import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
 
-@WebServlet("/login.do")
-public class LoginController extends HttpServlet {
+import com.google.gson.Gson;
+import com.kh.board.model.dto.ReplyDto;
+import com.kh.board.model.service.BoardService;
+
+@WebServlet("/reply.do")
+public class SelectReplyController extends HttpServlet {
 	private static final long serialVersionUID = 1L;
        
-    public LoginController() {
+    public SelectReplyController() {
         super();
     }
 
 	protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
-		request.getRequestDispatcher("/WEB-INF/views/member/login.jsp").forward(request, response);
+		List<ReplyDto> reply = new BoardService().selectReply(Long.parseLong(request.getParameter("boardId")));
+		response.setContentType("application/json; charset=UTF-8");
+		new Gson().toJson(reply, response.getWriter());
 	
 	}
 
