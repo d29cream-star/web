@@ -75,4 +75,26 @@
 
 </update>
 
+<update id="updatePw">
+	UPDATE
+			TB_MEMBER
+	   SET
+	   		MEMBER_PW = #{memberPW}
+	WHERE
+			MEMBER_ID = #{memberId}
+
+
+</update>
+
+<update id="deleteMember">
+	UPDATE
+			TB_MEMBER
+	   SET
+	   		STATUS = 'Y'
+	 WHERE
+	 		MEMBER_ID = #{memberId}
+	   AND
+	   		STATUS = 'N'
+
+</update>
 </mapper>

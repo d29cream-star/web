@@ -59,7 +59,8 @@
         <label for="memberPhone">전화번호</label>
         <input id="memberPhone" name="memberPhone" type="tel" value="${member.memberPhone }" autocomplete="tel" required>
 
-        <button type="submit">회원정보 저장</button>
+        <button type="submit">회원정보 저장</button>  
+        
         <p class="result" role="status"></p>
       </form>
     </section>
@@ -72,7 +73,7 @@
            currentPw: 현재 비밀번호, memberPw: 새 비밀번호, memberPwConfirm: 새 비밀번호 확인.
            서버에서 로그인 세션, 현재 비밀번호, 새 비밀번호 확인 및 정책을 검증하고 해시만 저장.
            두 POST 모두 앱의 CSRF 방어를 적용. -->
-      <form action="http://127.0.0.1:8000/practice/updateMemberInfo.do" method="post" data-preview id="password-form">
+      <form action="http://127.0.0.1:8000/practice/updatePw.do" method="post" data-preview id="password-form">
         <label for="currentPw">현재 비밀번호</label>
         <input id="currentPw" name="currentPw" type="password" autocomplete="current-password" required>
 

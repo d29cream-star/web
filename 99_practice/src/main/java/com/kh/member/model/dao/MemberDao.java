@@ -19,4 +19,10 @@ public class MemberDao {
 	public int updateMemberInfo(SqlSession session, MemberDto member) {
 		return session.update("practiceMapper.updateMemberInfo", member);
 	}
+	public int updatePw(SqlSession session, MemberDto member) {
+		return session.update("practiceMapper.updatePw", member);
+	}
+	public int deleteMember(SqlSession session, String memberId) {
+		return session.update("practiceMapper.deleteMember", memberId);
+	}
 }

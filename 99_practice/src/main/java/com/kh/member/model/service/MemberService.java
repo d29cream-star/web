@@ -38,5 +38,16 @@ public class MemberService {
 		session.close();
 		return result;
 	}
-	
+	public int updatePw(MemberDto member) {
+		SqlSession session = Template.getSqlSession();
+		int result = md.updatePw(session, member);
+		session.close();
+		return result;
+	}
+	public int deleteMember(String MemberId) {
+		SqlSession session = Template.getSqlSession();
+		int result = md.deleteMember(session, MemberId);
+		session.close();
+		return result;
+	}
 }

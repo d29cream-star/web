@@ -1,5 +1,33 @@
 package com.kh.board.model.service;
 
+import java.util.List;
+
+import org.apache.ibatis.session.SqlSession;
+
+import com.kh.board.model.dao.BoardDao;
+import com.kh.board.model.dto.BoardDto;
+import com.kh.common.Template;
+
 public class BoardService {
 
+	private BoardDao ba = new BoardDao();
+	
+	public List<BoardDto> selectList(){
+		SqlSession session = Template.getSqlSession();
+		List<BoardDto> list = ba.selectList(session);
+		session.close();
+		return list;
+	}
+	public int insertBoard(BoardDto bd) {
+		SqlSession session = Template.getSqlSession();
+		int result = ba.insertBoard(session, bd);
+		session.close();
+		return result;
+	}
+	public int selectBoardCount() {
+		SqlSession session = Template.getSqlSession();
+		int result = ba.selectBoardCount();
+		session.close();
+		return result;
+	}
 }
