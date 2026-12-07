@@ -22,4 +22,21 @@
 
 </select>
 
+<insert id="insertBoard">
+	INSERT
+	  INTO
+	  		
+
+
+</insert>
+<select id="selectBoardCount">
+	SELECT
+			COUNT(*)
+	  FROM
+	  		TB_BOARD
+	 WHERE
+	 		STATUS = 'N'
+
+
+</select>
 </mapper>

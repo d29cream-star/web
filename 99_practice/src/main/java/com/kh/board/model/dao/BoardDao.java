@@ -15,4 +15,7 @@ public class BoardDao {
 	public int insertBoard(SqlSession session, BoardDto bd) {
 		return session.insert("praBoardMapper.insertBoard", bd);
 	}
+	public int selectBoardCount(SqlSession session) {
+		return session.selectOne("praBoardMappaer.selectBoardCount");
+	}
 }
