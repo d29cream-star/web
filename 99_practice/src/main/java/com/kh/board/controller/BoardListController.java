@@ -2,6 +2,7 @@ package com.kh.board.controller;
 
 import java.io.IOException;
 import java.util.List;
+import java.util.Map;
 
 import javax.servlet.ServletException;
 import javax.servlet.annotation.WebServlet;
@@ -12,6 +13,7 @@ import javax.servlet.http.HttpSession;
 
 import com.kh.board.model.dto.BoardDto;
 import com.kh.board.model.service.BoardService;
+import com.kh.common.Paging;
 
 @WebServlet("/boardlist.do")
 public class BoardListController extends HttpServlet {
@@ -24,7 +26,12 @@ public class BoardListController extends HttpServlet {
 	protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
 		request.setCharacterEncoding("UTF-8");
 		HttpSession session = request.getSession();
-		List<BoardDto> boards = new BoardService().selectList();
+		
+		Paging paging = new Paging();
+		Map<String, Integer> pageInfo = paging.paging(request);
+		
+		List<BoardDto> boards = new BoardService().selectList(pageInfo);
+
 		
 		if(boards != null) {
 			request.getRequestDispatcher("/WEB-INF/views/board/boardlist.jsp").forward(request, response);

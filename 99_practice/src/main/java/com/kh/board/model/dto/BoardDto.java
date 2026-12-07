@@ -7,33 +7,19 @@ public class BoardDto {
 	private long boardNo;
 	private String boardTitle;
 	private String boardContent;
-	private String memberNickname;
+	private String memberId;
 	private Date createDate;
 	private long count;
-	
-	
 	public BoardDto() {
 		super();
 	}
-	
-	
-	
-	public BoardDto(long boardNo, String boardTitle, String memberNickname) {
-		super();
-		this.boardNo = boardNo;
-		this.boardTitle = boardTitle;
-		this.memberNickname = memberNickname;
-	}
-
-
-
-	public BoardDto(long boardNo, String boardTitle, String boardContent, String memberNickname, Date createDate,
+	public BoardDto(long boardNo, String boardTitle, String boardContent, String memberId, Date createDate,
 			long count) {
 		super();
 		this.boardNo = boardNo;
 		this.boardTitle = boardTitle;
 		this.boardContent = boardContent;
-		this.memberNickname = memberNickname;
+		this.memberId = memberId;
 		this.createDate = createDate;
 		this.count = count;
 	}
@@ -55,11 +41,11 @@ public class BoardDto {
 	public void setBoardContent(String boardContent) {
 		this.boardContent = boardContent;
 	}
-	public String getMemberNickname() {
-		return memberNickname;
+	public String getMemberId() {
+		return memberId;
 	}
-	public void setMemberNickname(String memberNickname) {
-		this.memberNickname = memberNickname;
+	public void setMemberId(String memberId) {
+		this.memberId = memberId;
 	}
 	public Date getCreateDate() {
 		return createDate;
@@ -76,9 +62,9 @@ public class BoardDto {
 	@Override
 	public String toString() {
 		return "BoardDto [boardNo=" + boardNo + ", boardTitle=" + boardTitle + ", boardContent=" + boardContent
-				+ ", memberNickname=" + memberNickname + ", createDate=" + createDate + ", count=" + count + "]";
+				+ ", memberId=" + memberId + ", createDate=" + createDate + ", count=" + count + "]";
 	}
-	
+
 	
 	
 }

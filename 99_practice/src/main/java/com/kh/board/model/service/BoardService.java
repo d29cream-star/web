@@ -1,6 +1,7 @@
 package com.kh.board.model.service;
 
 import java.util.List;
+import java.util.Map;
 
 import org.apache.ibatis.session.SqlSession;
 
@@ -12,9 +13,9 @@ public class BoardService {
 
 	private BoardDao ba = new BoardDao();
 	
-	public List<BoardDto> selectList(){
+	public List<BoardDto> selectList(Map<String, Integer> pageInfo){
 		SqlSession session = Template.getSqlSession();
-		List<BoardDto> list = ba.selectList(session);
+		List<BoardDto> list = ba.selectList(session, pageInfo);
 		session.close();
 		return list;
 	}

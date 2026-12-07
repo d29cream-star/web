@@ -17,7 +17,7 @@ public class Paging {
 	private int endPage;
 	private int offset;
 			
-	public void paging(HttpServletRequest request) {
+	public Map<String, Integer> paging(HttpServletRequest request) {
 	
 		listCount = new BoardService().selectBoardCount();
 		currentPage = Integer.parseInt(request.getParameter("page"));
@@ -37,7 +37,7 @@ public class Paging {
 											  "endPage", endPage,
 											  "maxPage", maxPage,
 											  "offset", offset);
-								
-	
+							
+		return pageInfo;
 	}
 }

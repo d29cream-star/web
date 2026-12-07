@@ -1,6 +1,7 @@
 package com.kh.board.model.dao;
 
 import java.util.List;
+import java.util.Map;
 
 import org.apache.ibatis.session.SqlSession;
 
@@ -8,8 +9,8 @@ import com.kh.board.model.dto.BoardDto;
 
 public class BoardDao {
 
-	public List<BoardDto> selectList(SqlSession session){
-		return session.selectList("praBoardMapper.selectList");
+	public List<BoardDto> selectList(SqlSession session, Map<String,Integer> pageInfo){
+		return session.selectList("praBoardMapper.selectList", pageInfo);
 	
 	}
 	public int insertBoard(SqlSession session, BoardDto bd) {
