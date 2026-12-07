@@ -26,7 +26,7 @@ public class BoardService {
 	}
 	public int selectBoardCount() {
 		SqlSession session = Template.getSqlSession();
-		int result = ba.selectBoardCount();
+		int result = ba.selectBoardCount(session);
 		session.close();
 		return result;
 	}
