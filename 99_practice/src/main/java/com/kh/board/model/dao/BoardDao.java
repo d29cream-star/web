@@ -19,4 +19,7 @@ public class BoardDao {
 	public int selectBoardCount(SqlSession session) {
 		return session.selectOne("praBoardMapper.selectBoardCount");
 	}
+	public BoardDto selectBoardDetail(SqlSession session, Long boardNo) {
+		return session.selectOne("praBoardMapper.selectBoardDetail", boardNo);
+	}
 }

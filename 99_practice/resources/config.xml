@@ -5,6 +5,10 @@
 
 <configuration>
 
+<typeAliases>
+	<typeAlias alias="board" type="com.kh.board.model.dto.BoardDto" />
+</typeAliases>
+
 <settings>
 <setting name="mapUnderscoreToCamelCase" value="true" />
 <setting name="logImpl" value="STDOUT_LOGGING" />

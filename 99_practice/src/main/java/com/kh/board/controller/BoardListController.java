@@ -34,6 +34,8 @@ public class BoardListController extends HttpServlet {
 
 		
 		if(boards != null) {
+			request.setAttribute("pageInfo", pageInfo);
+			request.setAttribute("boards", boards);
 			request.getRequestDispatcher("/WEB-INF/views/board/boardlist.jsp").forward(request, response);
 		}else {
 			session.setAttribute("msg","조회된 목록이 없습니다.");

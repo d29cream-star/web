@@ -31,4 +31,10 @@ public class BoardService {
 		session.close();
 		return result;
 	}
+	public BoardDto selectBoardDetail(Long boardNo) {
+		SqlSession session = Template.getSqlSession();
+		BoardDto board = ba.selectBoardDetail(session, boardNo);
+		session.close();
+		return board;
+	}
 }

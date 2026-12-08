@@ -31,7 +31,7 @@ public class BoardInsertController extends HttpServlet {
 		BoardDto bd = new BoardDto(); 
 		bd.setBoardTitle(boardTitle);
 		bd.setBoardContent(boardContent);
-		bd.setMemberNickname(memberId);
+		bd.setMemberId(memberId);
 		
 		int result = new BoardService().insertBoard(bd);
 		if(result > 0) {
