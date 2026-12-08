@@ -6,7 +6,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>게시글 상세 보기</title>
-<link rel="stylesheet" href="board.css">
+<link rel="stylesheet" href="/practice/resources/css/board.css">
 </head>
 <body>
 <main class="container">

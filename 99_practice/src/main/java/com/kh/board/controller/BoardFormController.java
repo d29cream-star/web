@@ -11,7 +11,7 @@ import javax.servlet.http.HttpServletResponse;
 import com.kh.board.model.dto.BoardDto;
 import com.kh.board.model.service.BoardService;
 
-@WebServlet("/boardForm.do")
+@WebServlet("/board-form.do")
 public class BoardFormController extends HttpServlet {
 	private static final long serialVersionUID = 1L;
        
@@ -21,11 +21,8 @@ public class BoardFormController extends HttpServlet {
 
 	protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
 		
-		long boardNo = Long.parseLong(request.getParameter("boardNo"));
-		BoardDto board = new BoardService().selectBoardDetail(boardNo);
-		
-		
-		request.getRequestDispatcher("/WEB-INF/views/board/boardDetail.jsp").forward(request, response);
+	
+		request.getRequestDispatcher("/WEB-INF/views/board/boardForm.jsp").forward(request, response);
 			
 	}
 

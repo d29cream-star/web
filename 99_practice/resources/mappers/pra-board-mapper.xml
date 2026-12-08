@@ -10,7 +10,7 @@
 	SELECT
 	       B.BOARD_NO
 	     , B.BOARD_TITLE
-	     , M.MEMBER_ID
+	     , M.MEMBER_NICKNAME
 		 , B.CREATE_DATE
 		 , B.COUNT
 	  FROM
@@ -35,7 +35,7 @@
 	  		)
 	VALUES
 			(
-			#{boardNo}
+			SEQ_BNO.NEXTVAL
 		  ,	#{boardTitle}
 		  ,	#{boardContent}
 		  , #{memberId}	

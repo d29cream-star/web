@@ -1,6 +1,529 @@
 @charset "UTF-8";
-:root{--navy:#182c49;--green:#17664d;--line:#dce4ed;--muted:#5e6e80}*{box-sizing:border-box}body{margin:0;background:#f5f7fa;color:var(--navy);font:16px/1.7 "Malgun Gothic","Apple SD Gothic Neo",sans-serif}a{color:inherit;text-decoration:none}header{background:white;border-bottom:1px solid var(--line)}.nav-wrap{max-width:1100px;margin:auto;min-height:85px;display:flex;align-items:center;justify-content:space-between;padding:18px 26px;gap:24px}.brand{font-weight:900;font-size:26px}.brand span{color:var(--green);margin-left:8px}nav{display:flex;gap:30px;font-size:15px;font-weight:700}nav a:hover,nav a[aria-current]{color:var(--green);text-decoration:underline;text-underline-offset:7px}main{max-width:1050px;margin:42px auto;padding:0 24px;min-height:65vh}h1{font-size:34px;line-height:1.4;margin:5px 0 14px;letter-spacing:-1px}h2{font-size:23px;margin:0 0 14px}h3{font-size:19px;margin:8px 0}p{word-break:keep-all}.eyebrow{font-size:12px;font-weight:bold;letter-spacing:2px;color:var(--green)}.intro,.muted{color:var(--muted)}.intro{margin:0 0 28px}.panel{background:white;border:1px solid var(--line);border-radius:14px;padding:30px}.hero{padding:55px 40px;background:#e4f1e9;border-radius:20px;margin-bottom:26px}.hero h1{font-size:44px}.hero p{color:#486356}.hero .button{margin-top:12px}.cards,.gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}.card{background:white;border:1px solid var(--line);border-radius:12px;overflow:hidden;display:block}.card-body{padding:22px}.card p{font-size:14px;color:var(--muted)}.card:hover{border-color:#76a992}.tag{font-size:12px;color:var(--green);font-weight:700}.button{display:inline-flex;align-items:center;justify-content:center;min-height:44px;border:1px solid var(--navy);background:var(--navy);color:white;padding:9px 19px;border-radius:6px;font:inherit;font-weight:700;cursor:pointer}.secondary{background:white;color:var(--navy);border-color:#bac8d6}.danger{background:#a32c3b;border-color:#a32c3b}.actions{display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap;margin-top:26px}.toolbar{display:flex;gap:10px;align-items:end;justify-content:space-between;margin-bottom:22px}.search{display:flex;gap:8px;align-items:end;flex-wrap:wrap}.search label{font-size:13px}.search input{width:210px}.search select{width:110px}input,select,textarea{font:inherit;color:var(--navy);border:1px solid #b9c6d5;background:white;border-radius:5px;padding:10px 12px;max-width:100%}input:not([type=checkbox]),textarea{width:100%}input[type=checkbox]{width:19px;height:19px;accent-color:var(--green)}textarea{min-height:240px;resize:vertical}.field{margin-bottom:22px}.field>label{display:block;font-weight:700;margin-bottom:7px}.hint{font-size:13px;color:var(--muted);margin:7px 0}.table-wrap{overflow:auto}table{width:100%;border-collapse:collapse;white-space:nowrap}th,td{text-align:left;border-bottom:1px solid var(--line);padding:16px 12px;font-size:14px}th{background:#f0f4f8}td a{font-weight:700}td a:hover{text-decoration:underline}.pagination{display:flex;justify-content:center;margin-top:24px}.pagination span{display:grid;place-items:center;width:38px;height:38px;background:var(--navy);color:white;border-radius:6px}.meta{font-size:13px;color:var(--muted);border-bottom:1px solid var(--line);padding-bottom:20px;margin-bottom:25px}.content{min-height:180px;white-space:pre-line}.notice{padding:14px 18px;background:#edf3fa;border-radius:8px;color:#475b73;font-size:14px;margin:22px 0}.photo{width:100%;height:210px;object-fit:cover;display:block}.detail-photo{display:block;width:100%;max-height:480px;object-fit:cover;border-radius:8px;margin-bottom:24px}.current-photo{width:240px;border-radius:8px;display:block;margin-bottom:12px}.confirm{max-width:650px;margin:0 auto}.check-label{display:flex;gap:9px;align-items:flex-start}.check-label input{flex-shrink:0;margin-top:5px}.sample{font-size:12px;color:var(--muted)}footer{text-align:center;font-size:12px;color:var(--muted);padding:35px 20px}.skip{position:absolute;top:-100px;left:10px;background:var(--navy);color:white;padding:10px}.skip:focus{top:8px}a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #4081c5;outline-offset:4px}@media(max-width:700px){.nav-wrap{align-items:flex-start;flex-direction:column;gap:14px}nav{gap:23px;font-size:14px}main{padding:0 16px;margin:28px auto}.hero{padding:32px 24px}.hero h1{font-size:33px}.cards,.gallery{grid-template-columns:1fr}.panel{padding:22px 18px}.toolbar{align-items:stretch;flex-direction:column}.search{align-items:end}.search input{width:160px}h1{font-size:28px}.actions .button{flex-grow:1}.photo{height:240px}}
 
-header{color:var(--navy)}header .brand,header nav a{color:var(--navy)}header nav a:hover,header nav a[aria-current]{color:var(--green)}
+:root {
+	--navy: #182c49;
+	--green: #17664d;
+	--line: #dce4ed;
+	--muted: #5e6e80
+}
 
-nav{flex-wrap:wrap;gap:14px 22px}.profile{margin:0}.profile>div{display:grid;grid-template-columns:140px 1fr;border-bottom:1px solid var(--line);padding:16px 0;gap:14px}.profile dt{font-weight:700}.profile dd{margin:0;overflow-wrap:anywhere}.photo-album{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:18px 0}.photo-album figure{margin:0;min-width:0}.photo-album img{display:block;width:100%;border-radius:8px}.photo-album figcaption{font-size:13px;color:var(--muted);margin:8px 0}.photo-album .check-label{font-size:14px}@media(max-width:700px){.photo-album{grid-template-columns:1fr}.profile>div{grid-template-columns:85px 1fr}.nav-wrap nav{gap:12px 20px}}
+* {
+	box-sizing: border-box
+}
+
+body {
+	margin: 0;
+	background: #f5f7fa;
+	color: var(--navy);
+	font: 16px/1.7 "Malgun Gothic", "Apple SD Gothic Neo", sans-serif
+}
+
+a {
+	color: inherit;
+	text-decoration: none
+}
+
+header {
+	background: white;
+	border-bottom: 1px solid var(--line)
+}
+
+.nav-wrap {
+	max-width: 1100px;
+	margin: auto;
+	min-height: 85px;
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	padding: 18px 26px;
+	gap: 24px
+}
+
+.brand {
+	font-weight: 900;
+	font-size: 26px
+}
+
+.brand span {
+	color: var(--green);
+	margin-left: 8px
+}
+
+nav {
+	display: flex;
+	gap: 30px;
+	font-size: 15px;
+	font-weight: 700
+}
+
+nav a:hover, nav a[aria-current] {
+	color: var(--green);
+	text-decoration: underline;
+	text-underline-offset: 7px
+}
+
+main {
+	max-width: 1050px;
+	margin: 42px auto;
+	padding: 0 24px;
+	min-height: 65vh
+}
+
+h1 {
+	font-size: 34px;
+	line-height: 1.4;
+	margin: 5px 0 14px;
+	letter-spacing: -1px
+}
+
+h2 {
+	font-size: 23px;
+	margin: 0 0 14px
+}
+
+h3 {
+	font-size: 19px;
+	margin: 8px 0
+}
+
+p {
+	word-break: keep-all
+}
+
+.eyebrow {
+	font-size: 12px;
+	font-weight: bold;
+	letter-spacing: 2px;
+	color: var(--green)
+}
+
+.intro, .muted {
+	color: var(--muted)
+}
+
+.intro {
+	margin: 0 0 28px
+}
+
+.panel {
+	background: white;
+	border: 1px solid var(--line);
+	border-radius: 14px;
+	padding: 30px
+}
+
+.hero {
+	padding: 55px 40px;
+	background: #e4f1e9;
+	border-radius: 20px;
+	margin-bottom: 26px
+}
+
+.hero h1 {
+	font-size: 44px
+}
+
+.hero p {
+	color: #486356
+}
+
+.hero .button {
+	margin-top: 12px
+}
+
+.cards, .gallery {
+	display: grid;
+	grid-template-columns: repeat(3, 1fr);
+	gap: 22px
+}
+
+.card {
+	background: white;
+	border: 1px solid var(--line);
+	border-radius: 12px;
+	overflow: hidden;
+	display: block
+}
+
+.card-body {
+	padding: 22px
+}
+
+.card p {
+	font-size: 14px;
+	color: var(--muted)
+}
+
+.card:hover {
+	border-color: #76a992
+}
+
+.tag {
+	font-size: 12px;
+	color: var(--green);
+	font-weight: 700
+}
+
+.button {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	min-height: 44px;
+	border: 1px solid var(--navy);
+	background: var(--navy);
+	color: white;
+	padding: 9px 19px;
+	border-radius: 6px;
+	font: inherit;
+	font-weight: 700;
+	cursor: pointer
+}
+
+.secondary {
+	background: white;
+	color: var(--navy);
+	border-color: #bac8d6
+}
+
+.danger {
+	background: #a32c3b;
+	border-color: #a32c3b
+}
+
+.actions {
+	display: flex;
+	gap: 10px;
+	justify-content: flex-end;
+	flex-wrap: wrap;
+	margin-top: 26px
+}
+
+.toolbar {
+	display: flex;
+	gap: 10px;
+	align-items: end;
+	justify-content: space-between;
+	margin-bottom: 22px
+}
+
+.search {
+	display: flex;
+	gap: 8px;
+	align-items: end;
+	flex-wrap: wrap
+}
+
+.search label {
+	font-size: 13px
+}
+
+.search input {
+	width: 210px
+}
+
+.search select {
+	width: 110px
+}
+
+input, select, textarea {
+	font: inherit;
+	color: var(--navy);
+	border: 1px solid #b9c6d5;
+	background: white;
+	border-radius: 5px;
+	padding: 10px 12px;
+	max-width: 100%
+}
+
+input:not([type=checkbox]), textarea {
+	width: 100%
+}
+
+input[type=checkbox] {
+	width: 19px;
+	height: 19px;
+	accent-color: var(--green)
+}
+
+textarea {
+	min-height: 240px;
+	resize: vertical
+}
+
+.field {
+	margin-bottom: 22px
+}
+
+.field>label {
+	display: block;
+	font-weight: 700;
+	margin-bottom: 7px
+}
+
+.hint {
+	font-size: 13px;
+	color: var(--muted);
+	margin: 7px 0
+}
+
+.table-wrap {
+	overflow: auto
+}
+
+table {
+	width: 100%;
+	border-collapse: collapse;
+	white-space: nowrap
+}
+
+th, td {
+	text-align: left;
+	border-bottom: 1px solid var(--line);
+	padding: 16px 12px;
+	font-size: 14px
+}
+
+th {
+	background: #f0f4f8
+}
+
+td a {
+	font-weight: 700
+}
+
+td a:hover {
+	text-decoration: underline
+}
+
+.pagination {
+	display: flex;
+	justify-content: center;
+	margin-top: 24px
+}
+
+.pagination span {
+	display: grid;
+	place-items: center;
+	width: 38px;
+	height: 38px;
+	background: var(--navy);
+	color: white;
+	border-radius: 6px
+}
+
+.meta {
+	font-size: 13px;
+	color: var(--muted);
+	border-bottom: 1px solid var(--line);
+	padding-bottom: 20px;
+	margin-bottom: 25px
+}
+
+.content {
+	min-height: 180px;
+	white-space: pre-line
+}
+
+.notice {
+	padding: 14px 18px;
+	background: #edf3fa;
+	border-radius: 8px;
+	color: #475b73;
+	font-size: 14px;
+	margin: 22px 0
+}
+
+.photo {
+	width: 100%;
+	height: 210px;
+	object-fit: cover;
+	display: block
+}
+
+.detail-photo {
+	display: block;
+	width: 100%;
+	max-height: 480px;
+	object-fit: cover;
+	border-radius: 8px;
+	margin-bottom: 24px
+}
+
+.current-photo {
+	width: 240px;
+	border-radius: 8px;
+	display: block;
+	margin-bottom: 12px
+}
+
+.confirm {
+	max-width: 650px;
+	margin: 0 auto
+}
+
+.check-label {
+	display: flex;
+	gap: 9px;
+	align-items: flex-start
+}
+
+.check-label input {
+	flex-shrink: 0;
+	margin-top: 5px
+}
+
+.sample {
+	font-size: 12px;
+	color: var(--muted)
+}
+
+footer {
+	text-align: center;
+	font-size: 12px;
+	color: var(--muted);
+	padding: 35px 20px
+}
+
+.skip {
+	position: absolute;
+	top: -100px;
+	left: 10px;
+	background: var(--navy);
+	color: white;
+	padding: 10px
+}
+
+.skip:focus {
+	top: 8px
+}
+
+a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible,
+	textarea:focus-visible {
+	outline: 3px solid #4081c5;
+	outline-offset: 4px
+}
+
+@media ( max-width :700px) {
+	.nav-wrap {
+		align-items: flex-start;
+		flex-direction: column;
+		gap: 14px
+	}
+	nav {
+		gap: 23px;
+		font-size: 14px
+	}
+	main {
+		padding: 0 16px;
+		margin: 28px auto
+	}
+	.hero {
+		padding: 32px 24px
+	}
+	.hero h1 {
+		font-size: 33px
+	}
+	.cards, .gallery {
+		grid-template-columns: 1fr
+	}
+	.panel {
+		padding: 22px 18px
+	}
+	.toolbar {
+		align-items: stretch;
+		flex-direction: column
+	}
+	.search {
+		align-items: end
+	}
+	.search input {
+		width: 160px
+	}
+	h1 {
+		font-size: 28px
+	}
+	.actions .button {
+		flex-grow: 1
+	}
+	.photo {
+		height: 240px
+	}
+}
+
+header {
+	color: var(--navy)
+}
+
+header .brand, header nav a {
+	color: var(--navy)
+}
+
+header nav a:hover, header nav a[aria-current] {
+	color: var(--green)
+}
+
+nav {
+	flex-wrap: wrap;
+	gap: 14px 22px
+}
+
+.profile {
+	margin: 0
+}
+
+.profile>div {
+	display: grid;
+	grid-template-columns: 140px 1fr;
+	border-bottom: 1px solid var(--line);
+	padding: 16px 0;
+	gap: 14px
+}
+
+.profile dt {
+	font-weight: 700
+}
+
+.profile dd {
+	margin: 0;
+	overflow-wrap: anywhere
+}
+
+.photo-album {
+	display: grid;
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	gap: 16px;
+	margin: 18px 0
+}
+
+.photo-album figure {
+	margin: 0;
+	min-width: 0
+}
+
+.photo-album img {
+	display: block;
+	width: 100%;
+	border-radius: 8px
+}
+
+.photo-album figcaption {
+	font-size: 13px;
+	color: var(--muted);
+	margin: 8px 0
+}
+
+.photo-album .check-label {
+	font-size: 14px
+}
+
+@media ( max-width :700px) {
+	.photo-album {
+		grid-template-columns: 1fr
+	}
+	.profile>div {
+		grid-template-columns: 85px 1fr
+	}
+	.nav-wrap nav {
+		gap: 12px 20px
+	}
+}

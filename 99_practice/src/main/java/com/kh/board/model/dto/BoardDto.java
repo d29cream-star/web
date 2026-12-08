@@ -8,6 +8,7 @@ public class BoardDto {
 	private String boardTitle;
 	private String boardContent;
 	private String memberId;
+	private String memberNickname;
 	private Date createDate;
 	private long count;
 	public BoardDto() {
@@ -40,6 +41,12 @@ public class BoardDto {
 	}
 	public void setBoardContent(String boardContent) {
 		this.boardContent = boardContent;
+	}
+	public String getMemberNickname() {
+		return memberNickname;
+	}
+	public void setMemberNickname(String memberNickname) {
+		this.memberNickname = memberNickname;
 	}
 	public String getMemberId() {
 		return memberId;

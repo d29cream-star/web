@@ -40,7 +40,7 @@
 						<tr>
 							<td>${ board.boardNo }</td>
 							<td class="subject"><a
-								href="http://127.0.0.1:8000/practice/boardDetail.do">${ board.boardTitle }</a></td>
+								href="http://127.0.0.1:8000/practice/board-detail.do">${ board.boardTitle }</a></td>
 							<td>${board.memberNickname }</td>
 							<td>${ board.createDate }</td>
 							<td>${board.count }</td>
@@ -53,16 +53,16 @@
 			<div class="right">
 				<!-- TODO: 글쓰기 URL -->
 				<a class="btn primary"
-					href="http://127.0.0.1:8000/practice/boardForm.do">글쓰기</a>
+					href="http://127.0.0.1:8000/practice/board-form.do">글쓰기</a>
 			</div>
 		</div>
 		<!-- TODO: 페이징 연결 -->
 		<nav class="pagination" aria-label="페이지 이동">
-		<c:forEach var="p" begin="${ pageInfo.startPage }" end="${ pageInfo.endPage }">
 			<a href="/practice/boardlist.do?page=${ pageInfo.currentPage -1 }">〈</a>
-			<a class="active" href="/practice/boardlist.do?page=${ p }" aria-current="page">${p}</a>
-			<a href="/practice/boardlist.do?page=${ pageInfo.currentPage +1 }">〉</a>
+		<c:forEach var="page" begin="${ pageInfo.startPage }" end="${ pageInfo.endPage }">
+			<a class="active" href="/practice/boardlist.do?page=${ page }" aria-current="page">${page}</a>
 		</c:forEach>	
+			<a href="/practice/boardlist.do?page=${ pageInfo.currentPage +1 }">〉</a>
 		</nav>
 	</main>
 </body>

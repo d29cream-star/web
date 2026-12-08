@@ -7,7 +7,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>보드게시판 글쓰기 | 한걸음</title>
-    <link rel="stylesheet" href="site.css">
+    <link rel="stylesheet" href="/practice/resources/css/site.css">
 </head>
 
 <body><a class="skip" href="#main">본문 바로가기</a>
@@ -20,8 +20,8 @@
     </header>
     <main id="main">
         <section class="panel">
-            <h2>보드게시판 글쓰기</h2><!-- TODO: action을 실제 글쓰기 처리 주소로 바꾸세요. 현재 POST 대상은 연습용 자리표시자입니다. -->
-            <form action="localhost:8000/practice/board-insert.do" method="post">
+            <h2>보드게시판 글쓰기</h2>
+            <form action="/practice/board-insert.do" method="post">
                 <div class="field"><label for="postTitle">제목 *</label><input id="postTitle" name="boardTitle" type="text"
                         maxlength="100" placeholder="제목을 입력하세요" required></div>
                 <div class="field"><label for="authorName">작성자 *</label><input id="authorName" name="memberNickname"

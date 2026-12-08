@@ -22,6 +22,7 @@ public class BoardInsertController extends HttpServlet {
     }
 
 	protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
+		
 		request.setCharacterEncoding("UTF-8");
 		HttpSession session = request.getSession();
 		String boardTitle = request.getParameter("boardTitle");
@@ -35,7 +36,7 @@ public class BoardInsertController extends HttpServlet {
 		
 		int result = new BoardService().insertBoard(bd);
 		if(result > 0) {
-			response.sendRedirect(request.getContextPath() + "/boardlist.do");
+			response.sendRedirect(request.getContextPath() + "/boardlist.do?page=1");
 			
 		}else {
 			session.setAttribute("msg", "게시글 등록에 실패했습니다.");

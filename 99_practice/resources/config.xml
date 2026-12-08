@@ -4,31 +4,29 @@
   "https://mybatis.org/dtd/mybatis-3-config.dtd">
 
 <configuration>
-
-<typeAliases>
-	<typeAlias alias="board" type="com.kh.board.model.dto.BoardDto" />
-</typeAliases>
-
-<settings>
-<setting name="mapUnderscoreToCamelCase" value="true" />
-<setting name="logImpl" value="STDOUT_LOGGING" />
-
-</settings>
-
-
-  <environments default="development">
-    <environment id="development">
+	<settings>
+		<setting name="mapUnderscoreToCamelCase" value="true" />
+		<setting name="logImpl" value="STDOUT_LOGGING" />
+	</settings>
+	<typeAliases>
+		<typeAlias alias="board"
+			type="com.kh.board.model.dto.BoardDto" />
+	</typeAliases>
+	<environments default="development">
+		<environment id="development">
 			<transactionManager type="MANAGED" />
 			<dataSource type="Pooled">
-			 <property name="driver" value="oracle.jdbc.driver.OracleDriver"/>
-        <property name="url" value="jdbc:oracle:thin:@127.0.0.1:1521/ORCL"/>
-        <property name="username" value="JOANNA"/>
-        <property name="password" value="whdkssk1"/>
-      </dataSource>
-    </environment>
-  </environments>
-  <mappers>
-    <mapper resource="/mappers/practice-mapper.xml"/>
-    <mapper resource="/mappers/pra-board-mapper.xml" />
-  </mappers>
+				<property name="driver"
+					value="oracle.jdbc.driver.OracleDriver" />
+				<property name="url"
+					value="jdbc:oracle:thin:@127.0.0.1:1521/ORCL" />
+				<property name="username" value="JOANNA" />
+				<property name="password" value="whdkssk1" />
+			</dataSource>
+		</environment>
+	</environments>
+	<mappers>
+		<mapper resource="/mappers/practice-mapper.xml" />
+		<mapper resource="/mappers/pra-board-mapper.xml" />
+	</mappers>
 </configuration>
